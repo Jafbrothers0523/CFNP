@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contato — CFNP</title>
+  <meta name="description" content="Entre em contato com o Colégio Policial Militar Feliciano Nunes Pires." />
+  <link rel="icon" type="image/png" href="Logocolegio-removebg-preview.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#0b3d91;
+      --accent:#1e8a2f;
+      --muted:#6b7280;
+      --bg:#f7f9fc;
+      --card:#ffffff;
+      --header-h:72px;
+      --maxw:1200px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#eef4ff);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-top:var(--header-h);
+      display:flex;
+      flex-direction:column;
+      min-height:100vh;
+    }
+
+    .container{max-width:var(--maxw);margin:0 auto;padding:18px;flex:1}
+
+    .social-icon{width:18px;height:18px;display:block;object-fit:contain}
+
+    header#site-header{
+      position:fixed;
+      top:0;left:0;right:0;
+      height:var(--header-h);
+      z-index:120;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:transparent;
+      backdrop-filter:blur(4px);
+    }
+    
+    header#site-header .inner{
+      width:100%;
+      max-width:var(--maxw);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:8px 16px;
+      box-sizing:border-box;
+    }
+
+    .header-center{display:flex;align-items:center;gap:18px;flex:0 0 auto;margin-right:auto}
+    .main-logo{display:flex;align-items:center;justify-content:center;padding:6px 12px}
+    .main-logo img{height:64px;object-fit:contain;display:block;filter:drop-shadow(0 2px 6px rgba(11,61,145,0.15))}
+
+    .search-wrap{display:flex;align-items:center;gap:12px}
+    .search{position:relative;min-width:320px;max-width:480px;width:38%}
+    .search input{width:100%;padding:10px 44px 10px 12px;border-radius:6px;border:1px solid #e6eefb;background:#fff;font-size:14px}
+    .search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--primary);font-size:16px;cursor:pointer;padding:6px}
+
+    .main-nav{display:flex;gap:12px;align-items:center;margin-right:8px}
+    .main-nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:600;font-size:14px}
+    .main-nav a:hover{color:var(--primary);background:rgba(11,61,145,0.04)}
+    .main-nav a.cta{background:var(--accent);color:#fff;padding:8px 12px}
+
+    .header-right{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+
+    .ellipsis-menu-container{position:relative;display:flex;align-items:center}
+    .ellipsis-btn{background:transparent;border:none;font-size:24px;cursor:pointer;padding:6px 8px;color:var(--muted);transition:color 0.3s ease}
+    .ellipsis-btn:hover{color:var(--primary)}
+    
+    .ellipsis-dropdown{
+      position:absolute;
+      top:100%;
+      right:0;
+      background:#fff;
+      border-radius:8px;
+      box-shadow:0 8px 24px rgba(11,61,145,0.12);
+      min-width:180px;
+      padding:8px;
+      margin-top:6px;
+      opacity:0;
+      visibility:hidden;
+      transition:opacity 0.3s ease,visibility 0.3s ease;
+      z-index:150;
+    }
+    
+    .ellipsis-menu-container:hover .ellipsis-dropdown{opacity:1;visibility:visible}
+    .ellipsis-dropdown a{display:block;padding:12px 14px;color:var(--primary);text-decoration:none;font-weight:600;font-size:14px;border-radius:6px;transition:background 0.3s ease}
+    .ellipsis-dropdown a:hover{background:rgba(11,61,145,0.08)}
+
+    .menu-btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:6px;border:0;font-weight:700;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.08);font-size:14px}
+
+    .shop-btn{background:#d4a574;color:#fff;padding:10px 14px;border-radius:6px;border:0;font-weight:700;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.08);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    .shop-btn:hover{background:#c19564;transition:background 0.3s ease}
+
+    @media (max-width:990px){
+      .search{display:none}
+      .main-logo img{height:52px}
+      .main-nav{display:none;position:fixed;top:var(--header-h);right:12px;background:#fff;flex-direction:column;padding:12px;border-radius:8px;box-shadow:0 12px 40px rgba(2,6,23,0.12);z-index:140;min-width:200px}
+      .main-nav.open{display:flex}
+      .ellipsis-dropdown{position:fixed;top:var(--header-h);right:12px}
+    }
+
+    main{max-width:var(--maxw);margin:0 auto;padding:24px}
+
+    .page-header{
+      background:var(--card);
+      padding:24px;
+      border-radius:12px;
+      box-shadow:0 8px 24px rgba(11,61,145,0.06);
+      margin-bottom:28px;
+    }
+
+    .page-header h1{margin:0;font-family:'Montserrat';font-size:32px;color:var(--primary)}
+    .page-header p{margin:8px 0 0;color:var(--muted)}
+
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:24px}
+
+    .card{background:var(--card);padding:24px;border-radius:12px;box-shadow:0 6px 18px rgba(11,61,145,0.04)}
+    .card h3{margin:0 0 12px;color:var(--primary);font-family:'Montserrat'}
+    .card p{margin:0 0 12px;color:var(--muted);line-height:1.6}
+
+    .contact-form{background:var(--card);padding:24px;border-radius:12px;box-shadow:0 6px 18px rgba(11,61,145,0.04)}
+
+    .form-group{margin-bottom:18px}
+    .form-group label{display:block;margin-bottom:6px;font-weight:600;color:var(--primary);font-size:14px}
+    .form-group input,
+    .form-group textarea,
+    .form-group select{
+      width:100%;
+      padding:10px 12px;
+      border:1px solid #e6eefb;
+      border-radius:8px;
+      font-family:inherit;
+      font-size:14px;
+      background:#fff;
+      color:#0f1724;
+      box-sizing:border-box;
+    }
+
+    .form-group textarea{resize:vertical;min-height:120px}
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus{
+      outline:none;
+      border-color:var(--primary);
+      box-shadow:0 0 0 3px rgba(11,61,145,0.1);
+    }
+
+    .submit-btn{
+      background:var(--accent);
+      color:#fff;
+      padding:12px 24px;
+      border:none;
+      border-radius:8px;
+      font-weight:700;
+      cursor:pointer;
+      font-size:14px;
+      transition:background 0.3s ease;
+      box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .submit-btn:hover{
+      background:#156b24;
+      transform:translateY(-2px);
+    }
+
+    .contact-info{display:flex;flex-direction:column;gap:16px}
+    .contact-item{display:flex;align-items:flex-start;gap:12px}
+    .contact-icon{font-size:24px;flex-shrink:0}
+    .contact-item h4{margin:0 0 4px;color:var(--primary)}
+    .contact-item p{margin:0;color:var(--muted);font-size:14px}
+
+    .map-container{width:100%;height:400px;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(11,61,145,0.04);margin-top:24px}
+
+    footer#site-footer{
+      background:linear-gradient(90deg,var(--primary),#1e5fd8);
+      color:#fff;
+      box-shadow:0 -6px 30px rgba(11,61,145,0.08);
+      padding:24px 16px;
+      margin-top:auto;
+    }
+
+    footer#site-footer .inner{
+      max-width:var(--maxw);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    @media (max-width:880px){
+      footer#site-footer .inner{flex-direction:column;text-align:center}
+      .page-header{padding:18px}
+      .page-header h1{font-size:24px}
+      .grid-2{grid-template-columns:1fr}
+      .map-container{height:300px}
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header" role="banner" aria-label="Cabeçalho do CFNP">
+    <div class="inner">
+      <div class="header-center">
+        <div class="main-logo">
+          <img src="Logocolegio-removebg-preview.png" alt="Colégio Policial Militar Feliciano Nunes Pires" onerror="this.style.display='none'">
+        </div>
+        <div class="search-wrap">
+          <div class="search">
+            <input type="search" placeholder="Pesquisar..." aria-label="Pesquisar">
+            <button aria-label="Buscar">🔍</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <nav id="main-nav" class="main-nav" role="navigation" aria-label="Menu principal">
+          <a href="pagina_escola.html">Sobre</a>
+          <a href="pagina_escola.html#cursos">Cursos</a>
+          <a href="pagina_escola.html#noticias">Notícias</a>
+          <a href="contato.html" class="cta">Contato</a>
+        </nav>
+
+        <a href="https://www.funcionaluniformes.com.br/colegio-militar" target="_blank" rel="noopener" class="shop-btn" title="Acesse a loja de uniformes">🛍 Loja</a>
+
+        <div class="ellipsis-menu-container">
+          <button class="ellipsis-btn" aria-label="Menu adicional" title="Materiais extras">⋮</button>
+          <div class="ellipsis-dropdown">
+            <a href="materiais.html">📋 Materiais Extras</a>
+            <a href="hinos_letras.html">🎵 Hinos</a>
+            <a href="condecorações.html">🌟 Condecorações</a>
+            <a href="deveres_aluno.html">📚 Deveres do Aluno</a>
+            <a href="nucleodeapoiopsicossocialepedagogico.pdf" target="_blank" rel="noopener">🧠 NAPP</a>
+            <a href="https://www.pm.sc.gov.br/uploads/00353497940/2021/01/portariaelogio.pdf" target="_blank" rel="noopener">🏆 Portal Elogios</a>
+          </div>
+        </div>
+
+        <button class="menu-btn" id="menuToggle" onclick="window.location.href='pagina_escola.html'">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <main>
+      <div class="page-header">
+        <h1>📞 Entre em Contato</h1>
+        <p>Tire suas dúvidas, agende uma visita ou envie sugestões para melhorar o CFNP.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="contact-form">
+          <h3>Envie uma mensagem</h3>
+          <form onsubmit="alert('Formulário enviado com sucesso! Em breve entraremos em contato.'); return false;">
+            <div class="form-group">
+              <label for="nome">Nome Completo *</label>
+              <input type="text" id="nome" name="nome" required placeholder="Seu nome">
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" required placeholder="seu.email@exemplo.com">
+            </div>
+
+            <div class="form-group">
+              <label for="telefone">Telefone</label>
+              <input type="tel" id="telefone" name="telefone" placeholder="(48) 98765-4321">
+            </div>
+
+            <div class="form-group">
+              <label for="assunto">Assunto *</label>
+              <select id="assunto" name="assunto" required>
+                <option value="">Selecione um assunto</option>
+                <option value="matricula">Informações de Matrícula</option>
+                <option value="visita">Agendar Visita</option>
+                <option value="duvida">Dúvida Geral</option>
+                <option value="reclamacao">Reclamação</option>
+                <option value="sugestao">Sugestão</option>
+                <option value="outro">Outro</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="mensagem">Mensagem *</label>
+              <textarea id="mensagem" name="mensagem" required placeholder="Escreva sua mensagem aqui..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Enviar Mensagem</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Informações de Contato</h3>
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div>
+                <h4>Endereço</h4>
+                <p>Av. Me. Benvenuta, 265 - Trindade<br>Florianópolis - SC, 88036-500</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div>
+                <h4>Telefone</h4>
+                <p>(48) 3665-8970<br><strong>Seg-Sex: 07:00 - 18:00</strong></p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">✉️</div>
+              <div>
+                <h4>Email</h4>
+                <p><a href="mailto:Monitoria.cfnp@cfnp.com.br" style="color:var(--primary);text-decoration:none;font-weight:600">Monitoria.cfnp@cfnp.com.br</a></p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">🕐</div>
+              <div>
+                <h4>Horário de Funcionamento</h4>
+                <p><strong>Segunda a Sexta:</strong> 07:00 - 18:00<br><strong>Sábado e Domingo:</strong> Fechado</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">🌐</div>
+              <div>
+                <h4>Redes Sociais</h4>
+                <p>
+                  <a href="https://www.facebook.com/colegiomilitarsc/" target="_blank" style="color:var(--primary);text-decoration:none;margin-right:12px">📘 Facebook</a>
+                  <a href="https://www.instagram.com/pmscflorianopoliscfnp/" target="_blank" style="color:var(--primary);text-decoration:none">📸 Instagram</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-container">
+        <iframe width="100%" height="100%" frameborder="0" style="border:0" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3537.6819205263757!2d-48.52478!3d-27.594!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95226f7d7d7d7d7d%3A0x7d7d7d7d7d7d7d!2sAv.%20M%C3%A3e%20Benvenuta%2C%20265%20-%20Trindade%2C%20Florian%C3%B3polis%20-%20SC%2088036-500!5e0!3m2!1spt-BR!2sbr!4v1640000000000" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+
+      <div style="background:rgba(11,61,145,0.05);padding:24px;border-radius:12px;margin-top:28px">
+        <h3 style="color:var(--primary);font-family:'Montserrat'">❓ Perguntas Frequentes</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:16px">
+          <div>
+            <h4 style="color:var(--primary);margin-top:0">Como faço para matricular meu filho?</h4>
+            <p style="color:var(--muted);font-size:14px">Entre em contato conosco via telefone ou email para receber informações sobre o processo de matrícula e documentação necessária.</p>
+          </div>
+          <div>
+            <h4 style="color:var(--primary);margin-top:0">Qual é o valor da mensalidade?</h4>
+            <p style="color:var(--muted);font-size:14px">Os valores podem variar conforme a série e modalidade. Fale com nossa secretaria para receber uma tabela atualizada.</p>
+          </div>
+          <div>
+            <h4 style="color:var(--primary);margin-top:0">Posso agendar uma visita?</h4>
+            <p style="color:var(--muted);font-size:14px">Sim! Preencha o formulário com o assunto "Agendar Visita" ou ligue para (48) 3665-8970 para agendar.</p>
+          </div>
+          <div>
+            <h4 style="color:var(--primary);margin-top:0">Quais são os horários de aula?</h4>
+            <p style="color:var(--muted);font-size:14px">Temos turnos matutino e vespertino. Visite a seção de Materiais Extras para mais informações sobre horários.</p>
+          </div>
+          <div>
+            <h4 style="color:var(--primary);margin-top:0">O uniforme é obrigatório?</h4>
+            <p style="color:var(--muted);font-size:14px">Sim, o uniforme é obrigatório. Consulte nosso manual de uniforme para conhecer as especificações.</p>
+          </div>
+          <div>
+            <h4 style="color:var(--primary);margin-top:0">Há atividades extracurriculares?</h4>
+            <p style="color:var(--muted);font-size:14px">Sim! Oferecemos atividades cívicas, bandas, esportes e projetos educacionais. Saiba mais na página inicial.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer id="site-footer" role="contentinfo" aria-label="Rodapé">
+    <div class="inner">
+      <div style="display:flex;flex-direction:column">
+        <strong>Colégio Policial Militar Feliciano Nunes Pires — CFNP</strong>
+        <p style="margin:4px 0 0;color:rgba(255,255,255,0.9);font-size:13px">Av. Me. Benvenuta, 265 - Trindade, Florianópolis - SC, 88036-500 — Centro • (48) 3665-8970 • Monitoria.cfnp@cfnp.com.br</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font-size:13px;color:rgba(255,255,255,0.9)">© <span id="ano"></span> JocaFranzen</div>
+        <div style="display:flex;gap:8px">
+          <a href="https://www.facebook.com/colegiomilitarsc/?locale=pt_BR" target="_blank" rel="noopener" title="Facebook" style="background:#fff;color:var(--primary);padding:6px 8px;border-radius:6px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:8px">
+            <img class="social-icon" src="facebok.jpeg" alt="Facebook" onerror="this.style.display='none'">
+          </a>
+          <a href="https://www.instagram.com/pmscflorianopoliscfnp/?hl=en" target="_blank" rel="noopener" title="Instagram" style="background:#fff;color:var(--primary);padding:6px 8px;border-radius:6px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:8px">
+            <img class="social-icon" src="instrama.jpeg" alt="Instagram" onerror="this.style.display='none'">
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

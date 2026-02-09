@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Colégio Policial Militar Feliciano Nunes Pires — CFNP</title>
+  <meta name="description" content="Página modelo do Colégio Policial Militar Feliciano Nunes Pires - CFNP." />
+  <link rel="icon" type="image/png" href="Logocolegio-removebg-preview.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#0b3d91;
+      --accent:#1e8a2f;
+      --muted:#6b7280;
+      --bg:#f7f9fc;
+      --card:#ffffff;
+      --header-h:72px;
+      --footer-h:auto;
+      --maxw:1200px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#eef4ff);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-top:var(--header-h);
+      display:flex;
+      flex-direction:column;
+      min-height:100vh;
+    }
+
+    .container{max-width:var(--maxw);margin:0 auto;padding:18px;flex:1}
+
+    .social-icon{
+      width:18px;
+      height:18px;
+      display:block;
+      object-fit:contain;
+    }
+
+    header#site-header{
+      position:fixed;
+      top:0; left:0; right:0;
+      height:var(--header-h);
+      z-index:120;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:transparent;
+      backdrop-filter: blur(4px);
+    }
+    header#site-header .inner{
+      width:100%;
+      max-width:var(--maxw);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:8px 16px;
+      box-sizing:border-box;
+    }
+
+    .header-left{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+    .mini-logos{display:flex;gap:10px;align-items:center}
+    .mini-logos img{height:34px;object-fit:contain;display:block}
+
+    .header-center{display:flex;align-items:center;gap:18px;flex:0 0 auto;margin-right:auto}
+    .main-logo{display:flex;align-items:center;justify-content:center;padding:6px 12px}
+    .main-logo img{height:64px;object-fit:contain;display:block;filter:drop-shadow(0 2px 6px rgba(11,61,145,0.15))}
+
+    .search-wrap{display:flex;align-items:center;gap:12px}
+    .search{position:relative;min-width:320px;max-width:480px;width:38%}
+    .search input{
+      width:100%;
+      padding:10px 44px 10px 12px;
+      border-radius:6px;
+      border:1px solid #e6eefb;
+      background:#fff;
+      font-size:14px;
+      box-shadow:none;
+    }
+    .search button{
+      position:absolute;
+      right:6px;
+      top:50%;
+      transform:translateY(-50%);
+      border:0;
+      background:transparent;
+      color:var(--primary);
+      font-size:16px;
+      cursor:pointer;
+      padding:6px;
+    }
+
+    .main-nav{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-right:8px;
+    }
+    .main-nav a{
+      color:var(--muted);
+      text-decoration:none;
+      padding:8px 10px;
+      border-radius:8px;
+      font-weight:600;
+      font-size:14px;
+    }
+    .main-nav a:hover{ color:var(--primary); background:rgba(11,61,145,0.04) }
+    .main-nav a.active{ color:var(--primary); background:rgba(30,138,47,0.06); font-weight:700 }
+    .main-nav a.cta{ background:var(--accent); color:#fff; padding:8px 12px; }
+
+    .header-right{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+    
+    .ellipsis-menu-container{
+      position:relative;
+      display:flex;
+      align-items:center;
+    }
+    
+    .ellipsis-btn{
+      background:transparent;
+      border:none;
+      font-size:24px;
+      cursor:pointer;
+      padding:6px 8px;
+      color:var(--muted);
+      transition:color 0.3s ease;
+    }
+    
+    .ellipsis-btn:hover{
+      color:var(--primary);
+    }
+    
+    .ellipsis-dropdown{
+      position:absolute;
+      top:100%;
+      right:0;
+      background:#fff;
+      border-radius:8px;
+      box-shadow:0 8px 24px rgba(11,61,145,0.12);
+      min-width:180px;
+      padding:8px;
+      margin-top:6px;
+      opacity:0;
+      visibility:hidden;
+      transition:opacity 0.3s ease, visibility 0.3s ease;
+      z-index:150;
+    }
+    
+    .ellipsis-menu-container:hover .ellipsis-dropdown{
+      opacity:1;
+      visibility:visible;
+    }
+    
+    .ellipsis-dropdown a{
+      display:block;
+      padding:12px 14px;
+      color:var(--primary);
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+      border-radius:6px;
+      transition:background 0.3s ease;
+    }
+    
+    .ellipsis-dropdown a:hover{
+      background:rgba(11,61,145,0.08);
+    }
+
+    .menu-btn{
+      background:var(--accent);
+      color:#fff;
+      padding:10px 14px;
+      border-radius:6px;
+      border:0;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    }
+    
+    .shop-btn{
+      background:#d4a574;
+      color:#fff;
+      padding:10px 14px;
+      border-radius:6px;
+      border:0;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 4px 10px rgba(0,0,0,0.08);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+    }
+    
+    .shop-btn:hover{
+      background:#c19564;
+      transition:background 0.3s ease;
+    }
+
+    @media (max-width:990px){
+      .search{display:none}
+      .main-logo img{height:52px}
+      .mini-logos img{height:28px}
+      .hero{grid-template-columns:1fr;}
+      .container{padding:14px}
+
+      .main-nav{ display:none; position:fixed; top:var(--header-h); right:12px; background:#fff; flex-direction:column; padding:12px; border-radius:8px; box-shadow:0 12px 40px rgba(2,6,23,0.12); z-index:140; min-width:200px; }
+      .main-nav.open{ display:flex; }
+      
+      .ellipsis-dropdown{
+        position:fixed;
+        top:var(--header-h);
+        right:12px;
+      }
+    }
+
+    main{max-width:var(--maxw);margin:0 auto;padding:24px}
+
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
+    .hero-card{background:var(--card);padding:28px;border-radius:12px;box-shadow:0 8px 24px rgba(11,61,145,0.06)}
+    .kicker{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(11,61,145,0.07);color:var(--primary);font-weight:700;font-size:12px}
+    .hero h2{margin:14px 0 8px;font-family:'Montserrat';font-size:28px}
+    .lead{margin:0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+
+    .side{background:linear-gradient(180deg,#fff,#f8fbff);padding:20px;border-radius:12px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(11,61,145,0.04)}
+
+    /* Carousel style */
+    .news-carousel{
+      position:relative;
+      background:var(--card);
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow:0 6px 18px rgba(11,61,145,0.04);
+      margin-top:20px;
+      height:450px;
+    }
+
+    .carousel-container{
+      position:relative;
+      width:100%;
+      height:100%;
+      display:flex;
+      align-items:flex-end;
+    }
+
+    .carousel-slide{
+      position:absolute;
+      width:100%;
+      height:100%;
+      top:0;
+      left:0;
+      opacity:0;
+      transition:opacity 0.8s ease;
+    }
+
+    .carousel-slide.active{
+      opacity:1;
+    }
+
+    .carousel-slide img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .carousel-overlay{
+      position:absolute;
+      bottom:0;
+      left:0;
+      right:0;
+      background:linear-gradient(to top, rgba(11,61,145,0.95), transparent);
+      padding:32px 24px 24px;
+      color:#fff;
+      z-index:10;
+      min-height:140px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+    }
+
+    .carousel-overlay h3{
+      margin:0 0 8px;
+      font-family:'Montserrat';
+      font-size:24px;
+      font-weight:700;
+    }
+
+    .carousel-overlay p{
+      margin:0;
+      font-size:14px;
+      line-height:1.5;
+      opacity:0.95;
+    }
+
+    .carousel-btn{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      background:rgba(255,255,255,0.9);
+      color:var(--primary);
+      border:none;
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      cursor:pointer;
+      font-size:24px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:20;
+      transition:background 0.3s ease, transform 0.2s ease;
+      font-weight:700;
+    }
+
+    .carousel-btn:hover{
+      background:#fff;
+      transform:translateY(-50%) scale(1.1);
+    }
+
+    .carousel-btn.prev{
+      left:16px;
+    }
+
+    .carousel-btn.next{
+      right:16px;
+    }
+
+    .carousel-dots{
+      position:absolute;
+      bottom:16px;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      gap:8px;
+      z-index:20;
+    }
+
+    .carousel-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:rgba(255,255,255,0.6);
+      cursor:pointer;
+      transition:background 0.3s ease;
+      border:none;
+      padding:0;
+    }
+
+    .carousel-dot.active{
+      background:#fff;
+    }
+
+    .carousel-dot:hover{
+      background:rgba(255,255,255,0.8);
+    }
+
+    footer#site-footer{
+      background:linear-gradient(90deg,var(--primary),#1e5fd8);
+      color:#fff;
+      box-shadow:0 -6px 30px rgba(11,61,145,0.08);
+      padding:24px 16px;
+      margin-top:auto;
+    }
+
+    footer#site-footer .inner{
+      max-width:var(--maxw);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    @media (max-width:880px){
+      footer#site-footer .inner{
+        flex-direction:column;
+        text-align:center;
+      }
+      .news-carousel{
+        height:350px;
+      }
+      .carousel-overlay h3{
+        font-size:18px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <header id="site-header" role="banner" aria-label="Cabeçalho do CFNP">
+    <div class="inner">
+      <div class="header-center" role="search" aria-label="Área central do cabeçalho">
+        <div class="main-logo" aria-hidden="false">
+          <img src="Logocolegio-removebg-preview.png" alt="Colégio Policial Militar Feliciano Nunes Pires" onerror="this.style.display='none'">
+        </div>
+
+        <div class="search-wrap" aria-hidden="false">
+          <div class="search" aria-label="Pesquisar">
+            <input type="search" placeholder="Pesquisar..." aria-label="Pesquisar">
+            <button aria-label="Buscar">🔍</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <nav id="main-nav" class="main-nav" role="navigation" aria-label="Menu principal">
+          <a href="atividades.html">Atividades Extracurriculares</a>
+          <a href="#cursos">Cursos</a>
+          <a href="#noticias" class="active">Notícias</a>
+          <a href="contato.html" class="cta">Contato</a>
+        </nav>
+
+        <a href="https://www.funcionaluniformes.com.br/colegio-militar" target="_blank" rel="noopener" class="shop-btn" title="Acesse a loja de uniformes">🛍 Loja</a>
+
+        <div class="ellipsis-menu-container">
+          <button class="ellipsis-btn" aria-label="Menu adicional" title="Materiais extras">⋮</button>
+          <div class="ellipsis-dropdown">
+            <a href="materiais.html">📋 Materiais Extras</a>
+            <a href="hinos_letras.html">🎵 Hinos</a>
+            <a href="condecorações.html">🌟 Condecorações</a>
+            <a href="deveres_aluno.html">📚 Deveres do Aluno</a>
+            <a href="nucleodeapoiopsicossocialepedagogico.pdf" target="_blank" rel="noopener">🧠 NAPP</a>
+            <a href="https://www.pm.sc.gov.br/uploads/00353497940/2021/01/portariaelogio.pdf" target="_blank" rel="noopener">🏆 Portal Elogios</a>
+          </div>
+        </div>
+
+        <button class="menu-btn" id="menuToggle" onclick="window.location.href='pagina_escola.html'">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-card">
+          <span class="kicker">Bem-vindo</span>
+          <h2 id="hero-title">Colégio Policial Militar Feliciano Nunes Pires — CFNP</h2>
+          <p class="lead">Formando cidadãos com disciplina, cidadania e excelência acadêmica. Oferecemos ensino fundamental e médio com atividades cívico-militares e foco em valores.</p>
+
+          <div class="grid" style="margin-top:18px;">
+            <article class="card">
+              <h4>Missão</h4>
+              <p>Promover a formação integral dos estudantes, aliando saberes acadêmicos à disciplina e responsabilidade social.</p>
+            </article>
+            <article class="card">
+              <h4>Visão</h4>
+              <p>Ser referência regional em educação cívica e desempenho acadêmico.</p>
+            </article>
+            <article class="card">
+              <h4>Valores</h4>
+              <p>Disciplina, Respeito, Excelência, Solidariedade.</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="side" aria-labelledby="side-title">
+          <h3 id="side-title">Matrículas abertas</h3>
+          <p>Inscrições para o ano letivo 2026 — vagas limitadas. Agende sua visita e conheça nossa estrutura.</p>
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <a href="contato.html" class="button btn-primary" style="text-decoration:none;padding:10px 12px;border-radius:8px;background:var(--primary);color:#fff">Agendar visita</a>
+            <a href="#cursos" class="button btn-outline" style="text-decoration:none;padding:10px 12px;border-radius:8px;border:2px solid var(--primary);color:var(--primary);background:transparent">Ver cursos</a>
+          </div>
+
+          <hr style="margin:14px 0;border:none;border-top:1px solid #eef4ff">
+          <strong>Localização</strong>
+          <p style="margin:6px 0 0;color:var(--muted);font-size:14px">Av. Me. Benvenuta, 265 - Trindade, Florianópolis - SC, 88036-500</p>
+        </aside>
+      </section>
+
+      <section id="cursos" style="margin-top:18px">
+        <h3 style="margin:0 0 12px">Nossos cursos</h3>
+        <div class="grid">
+          <div class="card">
+            <h4>Ensino Fundamental</h4>
+            <p>6º ao 9º ano com reforço em Ciências, Matemática e Lingua Portuguesa.</p>
+          </div>
+          <div class="card">
+            <h4>Ensino Médio</h4>
+            <p>Turmas integradas com preparação para vestibular e ENEM.</p>
+          </div>
+          <div class="card">
+            <h4>Atividades cívicas</h4>
+            <p>Bandas, instrução cívico-militar, projetos sociais e esportes.</p>
+          </div>
+          <div class="card">
+            <h4>Projetos</h4>
+            <p>Feiras de ciência, olimpíadas e programa de monitoria entre alunos.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="noticias" style="margin-top:20px">
+        <h3 style="margin:0 0 12px">Notícias & Avisos</h3>
+        <div class="news-carousel" id="carouselContainer">
+          <div class="carousel-container">
+            <div class="carousel-slide active">
+              <img src="https://via.placeholder.com/1200x450/0b3d91/ffffff?text=Semana+da+Ciência" alt="Semana da Ciência">
+              <div class="carousel-overlay">
+                <h3>🔬 Semana da Ciência</h3>
+                <p>Participe das oficinas e apresentações entre os dias 10 e 14 de novembro.</p>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="https://via.placeholder.com/1200x450/1e8a2f/ffffff?text=Campanha+do+Agasalho" alt="Campanha do Agasalho">
+              <div class="carousel-overlay">
+                <h3>🧥 Campanha do Agasalho</h3>
+                <p>Doe roupas em bom estado — a arrecadação acontece na secretaria.</p>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="https://via.placeholder.com/1200x450/0b3d91/ffffff?text=Carnaval+2027" alt="Carnaval 2027">
+              <div class="carousel-overlay">
+                <h3>🎉 Carnaval 2027</h3>
+                <p>Confira o cronograma de atividades carnavalescas e festas temáticas no CFNP.</p>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="https://via.placeholder.com/1200x450/1e8a2f/ffffff?text=Páscoa" alt="Páscoa">
+              <div class="carousel-overlay">
+                <h3>🐣 Páscoa — Projeto Solidário</h3>
+                <p>Arrecadação de ovos de páscoa para doação à comunidade carente.</p>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="https://via.placeholder.com/1200x450/0b3d91/ffffff?text=Tiradentes" alt="Tiradentes">
+              <div class="carousel-overlay">
+                <h3>⚔️ Tiradentes — 21 de Abril</h3>
+                <p>Solenidade cívico-militar em homenagem ao Mártir da Independência.</p>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="https://via.placeholder.com/1200x450/1e8a2f/ffffff?text=Dia+do+Trabalho" alt="Dia do Trabalho">
+              <div class="carousel-overlay">
+                <h3>✊ Dia do Trabalho — 1º de Maio</h3>
+                <p>Feriado nacional. Não haverá aulas. Retorno às atividades no dia 2 de maio.</p>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="https://via.placeholder.com/1200x450/0b3d91/ffffff?text=Corpus+Christi" alt="Corpus Christi">
+              <div class="carousel-overlay">
+                <h3>✝️ Corpus Christi</h3>
+                <p>Feriado móvel em 2027. Confira datas e atividades especiais.</p>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="https://via.placeholder.com/1200x450/1e8a2f/ffffff?text=Festa+de+Santos" alt="Festa de Santos">
+              <div class="carousel-overlay">
+                <h3>🎶 Festa de Santos — Junho</h3>
+                <p>Celebração com quadrilhas, comidas típicas e atividades culturais.</p>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="https://via.placeholder.com/1200x450/0b3d91/ffffff?text=Independência" alt="Independência">
+              <div class="carousel-overlay">
+                <h3>🇧🇷 Independência do Brasil</h3>
+                <p>Desfile cívico-militar com apresentação de bandas e grupos de alunos.</p>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="https://via.placeholder.com/1200x450/1e8a2f/ffffff?text=Nossa+Senhora" alt="Nossa Senhora Aparecida">
+              <div class="carousel-overlay">
+                <h3>👸 Nossa Senhora Aparecida</h3>
+                <p>Feriado nacional dedicado à padroeira do Brasil.</p>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="https://via.placeholder.com/1200x450/0b3d91/ffffff?text=Finados" alt="Finados">
+              <div class="carousel-overlay">
+                <h3>🕯️ Finados — 2 de Novembro</h3>
+                <p>Dia de lembrança e homenagem aos que já se foram.</p>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="https://via.placeholder.com/1200x450/1e8a2f/ffffff?text=Proclamação" alt="Proclamação da República">
+              <div class="carousel-overlay">
+                <h3>📜 Proclamação da República</h3>
+                <p>Comemoração cívica com cerimônia oficial reafirmando compromissos.</p>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="https://via.placeholder.com/1200x450/0b3d91/ffffff?text=Consciência+Negra" alt="Consciência Negra">
+              <div class="carousel-overlay">
+                <h3>✊ Consciência Negra</h3>
+                <p>Aulas temáticas sobre história, cultura e contribuições afro-brasileiras.</p>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="https://via.placeholder.com/1200x450/1e8a2f/ffffff?text=Natal" alt="Natal">
+              <div class="carousel-overlay">
+                <h3>🎄 Natal — Dezembro</h3>
+                <p>Festividades de encerramento do ano letivo com apresentações artísticas.</p>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-btn prev" onclick="moveCarousel(-1)">❮</button>
+          <button class="carousel-btn next" onclick="moveCarousel(1)">❯</button>
+          <div class="carousel-dots" id="dotsContainer"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer id="site-footer" role="contentinfo" aria-label="Rodapé">
+    <div class="inner">
+      <div style="display:flex;flex-direction:column">
+        <strong>Colégio Policial Militar Feliciano Nunes Pires — CFNP</strong>
+        <p style="margin:4px 0 0;color:rgba(255,255,255,0.9);font-size:13px">Av. Me. Benvenuta, 265 - Trindade, Florianópolis - SC, 88036-500 — Centro • (48) 3665-8970 • Monitoria.cfnp@cfnp.com.br</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font-size:13px;color:rgba(255,255,255,0.9)">© <span id="ano"></span> JocaFranzen</div>
+        <div style="display:flex;gap:8px">
+          <a href="https://www.facebook.com/colegiomilitarsc/?locale=pt_BR" target="_blank" rel="noopener" title="Facebook" style="background:#fff;color:var(--primary);padding:6px 8px;border-radius:6px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:8px">
+            <img class="social-icon" src="facebok.jpeg" alt="Facebook" onerror="this.style.display='none'">
+          </a>
+          <a href="https://www.instagram.com/pmscflorianopoliscfnp/?hl=en" target="_blank" rel="noopener" title="Instagram" style="background:#fff;color:var(--primary);padding:6px 8px;border-radius:6px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:8px">
+            <img class="social-icon" src="instrama.jpeg" alt="Instagram" onerror="this.style.display='none'">
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // atualiza ano no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+
+    // carousel functionality
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.carousel-slide');
+    const totalSlides = slides.length;
+    const dotsContainer = document.getElementById('dotsContainer');
+
+    function createDots(){
+      for(let i = 0; i < totalSlides; i++){
+        const dot = document.createElement('button');
+        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        dot.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    function showSlide(n){
+      slides.forEach(slide => slide.classList.remove('active'));
+      document.querySelectorAll('.carousel-dot').forEach(dot => dot.classList.remove('active'));
+      slides[n].classList.add('active');
+      document.querySelectorAll('.carousel-dot')[n].classList.add('active');
+    }
+
+    function moveCarousel(direction){
+      currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+      showSlide(currentSlide);
+    }
+
+    function goToSlide(n){
+      currentSlide = n;
+      showSlide(currentSlide);
+    }
+
+    createDots();
+
+    // auto-play carousel a cada 5 segundos
+    setInterval(() => {
+      moveCarousel(1);
+    }, 5000);
+
+    // menu toggle para mobile
+    const menuBtn = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('main-nav');
+    menuBtn?.addEventListener('click', () => {
+      window.location.href='pagina_escola.html';
+    });
+  </script>
+</body>
+</html>

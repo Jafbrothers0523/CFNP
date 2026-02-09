@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Deveres do Aluno — CFNP</title>
+  <meta name="description" content="Deveres do aluno do Colégio Policial Militar Feliciano Nunes Pires." />
+  <link rel="icon" type="image/png" href="Logocolegio-removebg-preview.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#0b3d91;
+      --accent:#1e8a2f;
+      --muted:#6b7280;
+      --bg:#f7f9fc;
+      --card:#ffffff;
+      --header-h:72px;
+      --maxw:1000px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#eef4ff);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-top:var(--header-h);
+      display:flex;
+      flex-direction:column;
+      min-height:100vh;
+    }
+
+    .container{max-width:var(--maxw);margin:0 auto;padding:18px;flex:1}
+
+    /* Header */
+    header#site-header{
+      position:fixed;
+      top:0; left:0; right:0;
+      background:linear-gradient(90deg,var(--primary),#1e5fd8);
+      color:#fff;
+      padding:12px 0;
+      box-shadow:0 6px 30px rgba(11,61,145,0.12);
+      z-index:100;
+      height:var(--header-h);
+      display:flex;
+      align-items:center;
+    }
+
+    header#site-header .inner{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:0 18px;
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .main-logo img{height:48px}
+
+    .back-btn{
+      background:#fff;
+      color:var(--primary);
+      padding:10px 16px;
+      border-radius:6px;
+      border:0;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      transition:background 0.3s ease;
+    }
+
+    .back-btn:hover{
+      background:rgba(255,255,255,0.9);
+    }
+
+    /* Main content */
+    main{padding:24px 0}
+
+    .doc-container{
+      background:var(--card);
+      border-radius:12px;
+      padding:40px;
+      box-shadow:0 6px 18px rgba(11,61,145,0.04);
+      line-height:1.8;
+    }
+
+    .doc-title{
+      text-align:center;
+      color:var(--primary);
+      font-family:'Montserrat';
+      font-size:26px;
+      font-weight:700;
+      margin:0 0 12px;
+      letter-spacing:0.5px;
+    }
+
+    .doc-intro{
+      text-align:center;
+      color:var(--muted);
+      font-size:15px;
+      margin:0 0 32px;
+      padding-bottom:24px;
+      border-bottom:2px solid rgba(11,61,145,0.2);
+      line-height:1.7;
+    }
+
+    .duties-list{
+      list-style:none;
+      padding:0;
+      margin:0;
+    }
+
+    .duty-item{
+      margin:20px 0;
+      padding:16px;
+      background:rgba(11,61,145,0.03);
+      border-left:4px solid var(--primary);
+      border-radius:6px;
+      transition:background 0.3s ease;
+    }
+
+    .duty-item:hover{
+      background:rgba(11,61,145,0.06);
+    }
+
+    .duty-number{
+      color:var(--primary);
+      font-weight:700;
+      font-size:16px;
+      margin-bottom:6px;
+    }
+
+    .duty-text{
+      color:#333;
+      font-size:15px;
+      line-height:1.7;
+      margin:0;
+    }
+
+    /* Footer */
+    footer#site-footer{
+      background:linear-gradient(90deg,var(--primary),#1e5fd8);
+      color:#fff;
+      box-shadow:0 -6px 30px rgba(11,61,145,0.08);
+      padding:24px 16px;
+      margin-top:auto;
+    }
+
+    footer#site-footer .inner{
+      max-width:var(--maxw);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    @media (max-width:880px){
+      .doc-container{
+        padding:24px;
+      }
+      
+      .doc-title{
+        font-size:22px;
+      }
+
+      footer#site-footer .inner{
+        flex-direction:column;
+        text-align:center;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header id="site-header" role="banner">
+    <div class="inner">
+      <div class="main-logo">
+        <img src="Logocolegio-removebg-preview.png" alt="CFNP" onerror="this.style.display='none'">
+      </div>
+      <a href="pagina_escola.html" class="back-btn">← Voltar</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <main>
+      <div class="doc-container">
+        <h1 class="doc-title">📚 Deveres do Aluno</h1>
+        <p class="doc-intro">
+          Confira abaixo alguns dos deveres do aluno do Colégio Policial Militar Feliciano Nunes Pires
+        </p>
+
+        <ul class="duties-list">
+          <li class="duty-item">
+            <div class="duty-number">1.</div>
+            <p class="duty-text">Ser assíduo, dedicado e pontual às aulas e demais atividades escolares;</p>
+          </li>
+
+          <li class="duty-item">
+            <div class="duty-number">2.</div>
+            <p class="duty-text">Tratar com respeito diretores, professores, funcionários e colegas, e apresentar conduta irrepreensível dentro e fora do Colégio;</p>
+          </li>
+
+          <li class="duty-item">
+            <div class="duty-number">3.</div>
+            <p class="duty-text">Zelar pela limpeza e conservação das instalações, equipamentos, mobiliários e materiais escolares, indenizando os prejuízos pelos quais for responsável;</p>
+          </li>
+
+          <li class="duty-item">
+            <div class="duty-number">4.</div>
+            <p class="duty-text">Tomar conhecimento e cumprir as normas e regulamentos no que lhe couber, bem como as determinações da Direção, dos professores e dos funcionários nas respectivas esferas de competência;</p>
+          </li>
+
+          <li class="duty-item">
+            <div class="duty-number">5.</div>
+            <p class="duty-text">Comparecer às solenidades cívicas assim como aos eventos de caráter escolar, cultural e social programados pelo Colégio;</p>
+          </li>
+
+          <li class="duty-item">
+            <div class="duty-number">6.</div>
+            <p class="duty-text">Zelar pela sua saúde e dos colegas, sendo proibido o uso de fumo, bebidas alcoólicas ou tóxicos;</p>
+          </li>
+
+          <li class="duty-item">
+            <div class="duty-number">7.</div>
+            <p class="duty-text">Adentrar, permanecer e sair do colégio uniformizado, exceto com uniforme de educação física (referente a saída do colégio), bem como participar de atividade física fora do período letivo devidamente uniformizado;</p>
+          </li>
+
+          <li class="duty-item">
+            <div class="duty-number">8.</div>
+            <p class="duty-text">Apresentar o material didático individual necessário nas aulas e atividades, assim como apresentar a agenda diariamente, providenciando a assinatura dos pais nos comunicados encaminhados pela escola;</p>
+          </li>
+
+          <li class="duty-item">
+            <div class="duty-number">9.</div>
+            <p class="duty-text">Permanecer no Colégio durante o período de aula, sendo permitido seu afastamento mediante autorização;</p>
+          </li>
+
+          <li class="duty-item">
+            <div class="duty-number">10.</div>
+            <p class="duty-text">Manter e promover relações cooperativas com professores, colegas e comunidade;</p>
+          </li>
+
+          <li class="duty-item">
+            <div class="duty-number">11.</div>
+            <p class="duty-text">Justificar à monitoria e ao professor, mediante atestado médico ou declaração dos pais e responsáveis, a ausência à provas e entrega de trabalhos na data prevista.</p>
+          </li>
+        </ul>
+      </div>
+    </main>
+  </div>
+
+  <footer id="site-footer" role="contentinfo">
+    <div class="inner">
+      <div style="display:flex;flex-direction:column">
+        <strong>Colégio Policial Militar Feliciano Nunes Pires — CFNP</strong>
+        <p style="margin:4px 0 0;color:rgba(255,255,255,0.9);font-size:13px">© <span id="ano"></span> CFNP</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Direitos do Aluno — CFNP</title>
+  <meta name="description" content="Conheça os direitos do aluno no Colégio Policial Militar Feliciano Nunes Pires - CFNP." />
+  <link rel="icon" type="image/png" href="Logocolegio-removebg-preview.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#0b3d91;
+      --accent:#1e8a2f;
+      --muted:#6b7280;
+      --bg:#f7f9fc;
+      --card:#ffffff;
+      --header-h:72px;
+      --footer-h:auto;
+      --maxw:1200px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#eef4ff);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-top:var(--header-h);
+      display:flex;
+      flex-direction:column;
+      min-height:100vh;
+    }
+
+    .container{max-width:var(--maxw);margin:0 auto;padding:18px;flex:1}
+
+    /* social icon small sizing to handle 100x100 source images */
+    .social-icon{
+      width:18px;
+      height:18px;
+      display:block;
+      object-fit:contain;
+    }
+
+    /* Header fixed: left emblems, center logo + search, right menu button/nav */
+    header#site-header{
+      position:fixed;
+      top:0; left:0; right:0;
+      height:var(--header-h);
+      z-index:120;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:transparent;
+      backdrop-filter: blur(4px);
+    }
+    header#site-header .inner{
+      width:100%;
+      max-width:var(--maxw);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:8px 16px;
+      box-sizing:border-box;
+    }
+
+    /* left / center / right */
+    .header-left{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+    .mini-logos{display:flex;gap:10px;align-items:center}
+    .mini-logos img{height:34px;object-fit:contain;display:block}
+
+    .header-center{display:flex;align-items:center;gap:18px;flex:0 0 auto;margin-right:auto}
+    .main-logo{display:flex;align-items:center;justify-content:center;padding:6px 12px}
+    .main-logo img{height:64px;object-fit:contain;display:block;filter:drop-shadow(0 2px 6px rgba(11,61,145,0.15))}
+
+    /* central search placed to the right of logo */
+    .search-wrap{display:flex;align-items:center;gap:12px}
+    .search{position:relative;min-width:320px;max-width:480px;width:38%}
+    .search input{
+      width:100%;
+      padding:10px 44px 10px 12px;
+      border-radius:6px;
+      border:1px solid #e6eefb;
+      background:#fff;
+      font-size:14px;
+      box-shadow:none;
+    }
+    .search button{
+      position:absolute;
+      right:6px;
+      top:50%;
+      transform:translateY(-50%);
+      border:0;
+      background:transparent;
+      color:var(--primary);
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    .header-right{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+    
+    /* Navigation */
+    .main-nav{display:flex;gap:20px;align-items:center}
+    .main-nav a{
+      text-decoration:none;
+      color:#0f1724;
+      font-weight:600;
+      font-size:14px;
+      padding:6px 10px;
+      border-radius:6px;
+      transition:background 0.3s ease, color 0.3s ease;
+    }
+    .main-nav a:hover, .main-nav a.active{
+      background:rgba(11,61,145,0.1);
+      color:var(--primary);
+    }
+
+    .ellipsis-menu-container{position:relative}
+    .ellipsis-btn{
+      background:transparent;
+      border:0;
+      font-size:20px;
+      cursor:pointer;
+      padding:6px 8px;
+      border-radius:6px;
+      transition:background 0.3s ease;
+    }
+    .ellipsis-btn:hover{
+      background:rgba(11,61,145,0.1);
+    }
+
+    .ellipsis-dropdown{
+      display:none;
+      position:absolute;
+      top:100%;
+      right:0;
+      background:#fff;
+      border-radius:8px;
+      box-shadow:0 12px 40px rgba(2,6,23,0.12);
+      min-width:200px;
+      z-index:130;
+      margin-top:8px;
+    }
+    .ellipsis-dropdown.open{
+      display:flex;
+      flex-direction:column;
+    }
+    .ellipsis-dropdown a{
+      display:block;
+      padding:12px 16px;
+      text-decoration:none;
+      color:#0f1724;
+      font-size:14px;
+      border-bottom:1px solid #f0f0f0;
+      transition:background 0.3s ease;
+    }
+    .ellipsis-dropdown a:last-child{
+      border-bottom:none;
+    }
+    .ellipsis-dropdown a:hover{
+      background:rgba(11,61,145,0.08);
+      color:var(--primary);
+    }
+    
+    .shop-btn{
+      background:#d4a574;
+      color:#fff;
+      padding:10px 14px;
+      border-radius:6px;
+      border:0;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:0 4px 10px rgba(0,0,0,0.08);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+    }
+    
+    .shop-btn:hover{
+      background:#c19564;
+      transition:background 0.3s ease;
+    }
+
+    /* mobile nav dropdown */
+    @media (max-width:990px){
+      .search{display:none}
+      .main-logo img{height:52px}
+      .mini-logos img{height:28px}
+
+      .main-nav{ display:none; position:fixed; top:var(--header-h); right:12px; background:#fff; flex-direction:column; padding:12px; border-radius:8px; box-shadow:0 12px 40px rgba(2,6,23,0.12); z-index:140; min-width:200px; }
+      .main-nav.open{ display:flex; }
+      
+      .ellipsis-dropdown{
+        position:fixed;
+        top:var(--header-h);
+        right:12px;
+      }
+    }
+
+    /* Main content */
+    main{max-width:var(--maxw);margin:0 auto;padding:24px;flex:1}
+
+    /* Page layout */
+    .page-header{
+      background:var(--card);
+      padding:40px 28px;
+      border-radius:12px;
+      box-shadow:0 8px 24px rgba(11,61,145,0.06);
+      margin-bottom:32px;
+    }
+
+    .page-header h1{
+      margin:0 0 12px;
+      font-family:'Montserrat';
+      font-size:32px;
+      color:var(--primary);
+    }
+
+    .page-header p{
+      margin:0;
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.6;
+    }
+
+    /* Direitos do Aluno */
+    .direitos-list{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .direito-item{
+      display:flex;
+      gap:18px;
+      background:var(--card);
+      padding:20px;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(11,61,145,0.04);
+      transition:box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .direito-item:hover{
+      box-shadow:0 8px 24px rgba(11,61,145,0.08);
+      transform:translateY(-2px);
+    }
+
+    .direito-numero{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:40px;
+      height:40px;
+      min-width:40px;
+      border-radius:50%;
+      background:var(--primary);
+      color:#fff;
+      font-weight:700;
+      font-family:'Montserrat';
+      font-size:16px;
+    }
+
+    .direito-conteudo{
+      flex:1;
+    }
+
+    .direito-conteudo p{
+      margin:0;
+      color:#0f1724;
+      font-size:15px;
+      line-height:1.6;
+    }
+
+    @media (max-width:768px){
+      .page-header{
+        padding:28px 18px;
+      }
+      .page-header h1{
+        font-size:24px;
+      }
+      .direito-item{
+        padding:16px;
+        gap:14px;
+      }
+      .direito-numero{
+        width:36px;
+        height:36px;
+        font-size:14px;
+      }
+      .direito-conteudo p{
+        font-size:14px;
+      }
+    }
+
+    /* Footer */
+    footer#site-footer{
+      background:linear-gradient(90deg,var(--primary),#1e5fd8);
+      color:#fff;
+      box-shadow:0 -6px 30px rgba(11,61,145,0.08);
+      padding:24px 16px;
+      margin-top:auto;
+    }
+
+    footer#site-footer .inner{
+      max-width:var(--maxw);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    @media (max-width:880px){
+      footer#site-footer .inner{
+        flex-direction:column;
+        text-align:center;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header id="site-header" role="banner" aria-label="Cabeçalho do CFNP">
+    <div class="inner">
+      <div class="header-center" role="search" aria-label="Área central do cabeçalho">
+        <div class="main-logo" aria-hidden="false">
+          <img src="Logocolegio-removebg-preview.png" alt="Colégio Policial Militar Feliciano Nunes Pires" onerror="this.style.display='none'">
+        </div>
+
+        <div class="search-wrap" aria-hidden="false">
+          <div class="search" aria-label="Pesquisar">
+            <input type="search" placeholder="Pesquisar..." aria-label="Pesquisar">
+            <button aria-label="Buscar">🔍</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Navegação principal -->
+        <nav id="main-nav" class="main-nav" role="navigation" aria-label="Menu principal">
+          <a href="pagina_escola.html">Página Principal</a>
+          <a href="atividades.html">Atividades Extracurriculares</a>
+          <a href="contato.html" class="cta">Contato</a>
+        </nav>
+
+        <!-- botão loja -->
+        <a href="https://www.funcionaluniformes.com.br/colegio-militar" target="_blank" rel="noopener" class="shop-btn" title="Acesse a loja de uniformes">🛍 Loja</a>
+
+        <!-- Ellipsis menu dropdown -->
+        <div class="ellipsis-menu-container">
+          <button class="ellipsis-btn" aria-label="Menu adicional" title="Materiais extras" onclick="toggleEllipsis()">⋮</button>
+          <div class="ellipsis-dropdown" id="ellipsisDropdown">
+            <a href="materiais.html">📚 Materiais</a>
+            <a href="deveres_aluno.html">📝 Deveres do Aluno</a>
+            <a href="direitos_aluno.html">⚖️ Direitos do Aluno</a>
+            <a href="site joaquim politica de privacidade.html">🔒 Privacidade</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <main role="main">
+      <!-- Page Header -->
+      <section class="page-header" aria-labelledby="page-title">
+        <h1 id="page-title">📋 Direitos do Aluno</h1>
+        <p>Confira abaixo todos os direitos garantidos aos alunos do Colégio Policial Militar Feliciano Nunes Pires — CFNP. Estes direitos asseguram uma educação de qualidade com igualdade de oportunidades e respeito às particularidades de cada estudante.</p>
+      </section>
+
+      <!-- Direitos List -->
+      <section aria-labelledby="direitos-list-title">
+        <div class="direitos-list">
+          <div class="direito-item">
+            <span class="direito-numero">1</span>
+            <div class="direito-conteudo">
+              <p>Receber, em igualdade de condições e oportunidades, a orientação necessária para realizar suas atividades escolares, bem como usufruir de todos os benefícios de caráter educativo, cultural, social, recreativo, religioso, esportivo, artístico e outros que o estabelecimento proporcionar</p>
+            </div>
+          </div>
+          <div class="direito-item">
+            <span class="direito-numero">2</span>
+            <div class="direito-conteudo">
+              <p>Adquirir o conhecimento prático necessário</p>
+            </div>
+          </div>
+          <div class="direito-item">
+            <span class="direito-numero">3</span>
+            <div class="direito-conteudo">
+              <p>Tomar conhecimento das disposições do Projeto Político Pedagógico e do funcionamento da Unidade Escolar</p>
+            </div>
+          </div>
+          <div class="direito-item">
+            <span class="direito-numero">4</span>
+            <div class="direito-conteudo">
+              <p>Organizar-se em agremiação de caráter educativo, exercendo os cargos para os quais tenha sido escolhido</p>
+            </div>
+          </div>
+          <div class="direito-item">
+            <span class="direito-numero">5</span>
+            <div class="direito-conteudo">
+              <p>Fazer uso dos serviços e dependências escolares de acordo com as normas estabelecidas no Regimento Escolar</p>
+            </div>
+          </div>
+          <div class="direito-item">
+            <span class="direito-numero">6</span>
+            <div class="direito-conteudo">
+              <p>Tomar conhecimento do seu rendimento escolar e de sua frequência, através de boletim</p>
+            </div>
+          </div>
+          <div class="direito-item">
+            <span class="direito-numero">7</span>
+            <div class="direito-conteudo">
+              <p>Contestar critérios avaliativos, podendo recorrer às instâncias escolares superiores</p>
+            </div>
+          </div>
+          <div class="direito-item">
+            <span class="direito-numero">8</span>
+            <div class="direito-conteudo">
+              <p>Solicitar revisão de provas, a partir da divulgação das notas, bem como requerer, no prazo de até 48 horas após retornar ao colégio, as avaliações a que houver faltado</p>
+            </div>
+          </div>
+          <div class="direito-item">
+            <span class="direito-numero">9</span>
+            <div class="direito-conteudo">
+              <p>Requerer transferência ou cancelamento de matrícula por si, quando maior idade, ou através do pai ou responsável, quando menor</p>
+            </div>
+          </div>
+          <div class="direito-item">
+            <span class="direito-numero">10</span>
+            <div class="direito-conteudo">
+              <p>Apresentar sugestões relativas aos conteúdos programáticos desenvolvidos pelo professor, com o objetivo de aprimorar o processo de ensino-aprendizagem</p>
+            </div>
+          </div>
+          <div class="direito-item">
+            <span class="direito-numero">11</span>
+            <div class="direito-conteudo">
+              <p>Reivindicar o cumprimento da carga horária prevista na grade curricular</p>
+            </div>
+          </div>
+          <div class="direito-item">
+            <span class="direito-numero">12</span>
+            <div class="direito-conteudo">
+              <p>Encaminhar as dificuldades pessoais relacionadas ao processo de ensino-aprendizagem, bem como propor soluções</p>
+            </div>
+          </div>
+          <div class="direito-item">
+            <span class="direito-numero">13</span>
+            <div class="direito-conteudo">
+              <p>Representar-se, em termos e por escrito, contra atos, atitudes ou omissões dos serviços do Colégio</p>
+            </div>
+          </div>
+          <div class="direito-item">
+            <span class="direito-numero">14</span>
+            <div class="direito-conteudo">
+              <p>Interagir nas atividades funcionais do colégio, participando das atribuições relativas à série em que está inserido</p>
+            </div>
+          </div>
+          <div class="direito-item">
+            <span class="direito-numero">15</span>
+            <div class="direito-conteudo">
+              <p>Receber a justificativa de alteração para que possa justificar por escrito a prática de seus atos</p>
+            </div>
+          </div>
+          <div class="direito-item">
+            <span class="direito-numero">16</span>
+            <div class="direito-conteudo">
+              <p>Participar do treinamento das escolinhas de esportes, desde que tenha média trimestral igual ou superior a 7,0 (sete)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer id="site-footer" role="contentinfo" aria-label="Rodapé">
+    <div class="inner">
+      <div style="display:flex;flex-direction:column">
+        <strong>Colégio Policial Militar Feliciano Nunes Pires — CFNP</strong>
+        <p style="margin:4px 0 0;color:rgba(255,255,255,0.9);font-size:13px">Av. Me. Benvenuta, 265 - Trindade, Florianópolis - SC, 88036-500 — Centro • (48) 3665-8970 • Monitoria.cfnp@cfnp.com.br</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font-size:13px;color:rgba(255,255,255,0.9)">© <span id="ano"></span> JocaFranzen</div>
+        <div style="display:flex;gap:8px">
+          <a href="https://www.facebook.com/colegiomilitarsc/?locale=pt_BR" target="_blank" rel="noopener" title="Facebook" style="background:#fff;color:var(--primary);padding:6px 8px;border-radius:6px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:8px">
+            <img class="social-icon" src="facebok.jpeg" alt="Facebook" onerror="this.style.display='none'">
+          </a>
+          <a href="https://www.instagram.com/pmscflorianopoliscfnp/?hl=en" target="_blank" rel="noopener" title="Instagram" style="background:#fff;color:var(--primary);padding:6px 8px;border-radius:6px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:8px">
+            <img class="social-icon" src="instrama.jpeg" alt="Instagram" onerror="this.style.display='none'">
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // atualiza ano no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+
+    // menu toggle para mobile
+    const menuBtn = document.querySelector('.ellipsis-btn');
+    const mainNav = document.getElementById('main-nav');
+    
+    menuBtn?.addEventListener('click', () => {
+      const ellipsisDropdown = document.getElementById('ellipsisDropdown');
+      if(ellipsisDropdown){
+        ellipsisDropdown.classList.toggle('open');
+      }
+    });
+
+    function toggleEllipsis(){
+      const ellipsisDropdown = document.getElementById('ellipsisDropdown');
+      if(ellipsisDropdown){
+        ellipsisDropdown.classList.toggle('open');
+      }
+    }
+
+    // fechar menu mobile ao clicar em link
+    mainNav?.querySelectorAll('a').forEach(a=>{
+      a.addEventListener('click', ()=> {
+        if(window.innerWidth <= 990){
+          mainNav.classList.remove('open');
+        }
+      });
+    });
+
+    // fechar dropdown ao clicar fora
+    document.addEventListener('click', (e) => {
+      const ellipsisContainer = document.querySelector('.ellipsis-menu-container');
+      if(ellipsisContainer && !ellipsisContainer.contains(e.target)){
+        const ellipsisDropdown = document.getElementById('ellipsisDropdown');
+        ellipsisDropdown?.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>

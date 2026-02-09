@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Materiais Extras — CFNP</title>
+  <meta name="description" content="Calendários e horários escolares - Colégio Policial Militar Feliciano Nunes Pires." />
+  <link rel="icon" type="image/png" href="Logocolegio-removebg-preview.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#0b3d91;
+      --accent:#1e8a2f;
+      --muted:#6b7280;
+      --bg:#f7f9fc;
+      --card:#ffffff;
+      --header-h:72px;
+      --maxw:1200px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#eef4ff);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-top:var(--header-h);
+      display:flex;
+      flex-direction:column;
+      min-height:100vh;
+    }
+
+    .container{max-width:var(--maxw);margin:0 auto;padding:18px;flex:1}
+
+    .social-icon{width:18px;height:18px;display:block;object-fit:contain}
+
+    header#site-header{
+      position:fixed;
+      top:0;left:0;right:0;
+      height:var(--header-h);
+      z-index:120;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:transparent;
+      backdrop-filter:blur(4px);
+    }
+    
+    header#site-header .inner{
+      width:100%;
+      max-width:var(--maxw);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:8px 16px;
+      box-sizing:border-box;
+    }
+
+    .header-center{display:flex;align-items:center;gap:18px;flex:0 0 auto;margin-right:auto}
+    .main-logo{display:flex;align-items:center;justify-content:center;padding:6px 12px}
+    .main-logo img{height:64px;object-fit:contain;display:block;filter:drop-shadow(0 2px 6px rgba(11,61,145,0.15))}
+
+    .search-wrap{display:flex;align-items:center;gap:12px}
+    .search{position:relative;min-width:320px;max-width:480px;width:38%}
+    .search input{width:100%;padding:10px 44px 10px 12px;border-radius:6px;border:1px solid #e6eefb;background:#fff;font-size:14px}
+    .search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--primary);font-size:16px;cursor:pointer;padding:6px}
+
+    .main-nav{display:flex;gap:12px;align-items:center;margin-right:8px}
+    .main-nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:600;font-size:14px}
+    .main-nav a:hover{color:var(--primary);background:rgba(11,61,145,0.04)}
+    .main-nav a.cta{background:var(--accent);color:#fff;padding:8px 12px}
+
+    .header-right{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+
+    .ellipsis-menu-container{position:relative;display:flex;align-items:center}
+    .ellipsis-btn{background:transparent;border:none;font-size:24px;cursor:pointer;padding:6px 8px;color:var(--muted);transition:color 0.3s ease}
+    .ellipsis-btn:hover{color:var(--primary)}
+    
+    .ellipsis-dropdown{
+      position:absolute;
+      top:100%;
+      right:0;
+      background:#fff;
+      border-radius:8px;
+      box-shadow:0 8px 24px rgba(11,61,145,0.12);
+      min-width:180px;
+      padding:8px;
+      margin-top:6px;
+      opacity:0;
+      visibility:hidden;
+      transition:opacity 0.3s ease,visibility 0.3s ease;
+      z-index:150;
+    }
+    
+    .ellipsis-menu-container:hover .ellipsis-dropdown{opacity:1;visibility:visible}
+    .ellipsis-dropdown a{display:block;padding:12px 14px;color:var(--primary);text-decoration:none;font-weight:600;font-size:14px;border-radius:6px;transition:background 0.3s ease}
+    .ellipsis-dropdown a:hover{background:rgba(11,61,145,0.08)}
+
+    .menu-btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:6px;border:0;font-weight:700;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.08);font-size:14px}
+
+    .shop-btn{background:#d4a574;color:#fff;padding:10px 14px;border-radius:6px;border:0;font-weight:700;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,0.08);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    .shop-btn:hover{background:#c19564;transition:background 0.3s ease}
+
+    @media (max-width:990px){
+      .search{display:none}
+      .main-logo img{height:52px}
+      .main-nav{display:none;position:fixed;top:var(--header-h);right:12px;background:#fff;flex-direction:column;padding:12px;border-radius:8px;box-shadow:0 12px 40px rgba(2,6,23,0.12);z-index:140;min-width:200px}
+      .main-nav.open{display:flex}
+      .ellipsis-dropdown{position:fixed;top:var(--header-h);right:12px}
+    }
+
+    main{max-width:var(--maxw);margin:0 auto;padding:24px}
+
+    .page-header{
+      background:var(--card);
+      padding:24px;
+      border-radius:12px;
+      box-shadow:0 8px 24px rgba(11,61,145,0.06);
+      margin-bottom:28px;
+    }
+
+    .page-header h1{margin:0;font-family:'Montserrat';font-size:32px;color:var(--primary)}
+    .page-header p{margin:8px 0 0;color:var(--muted)}
+
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-bottom:24px}
+
+    .card{background:var(--card);padding:24px;border-radius:12px;box-shadow:0 6px 18px rgba(11,61,145,0.04)}
+    .card h3{margin:0 0 12px;color:var(--primary);font-family:'Montserrat'}
+    .card p{margin:0 0 12px;color:var(--muted);line-height:1.6}
+
+    .schedule-table{width:100%;border-collapse:collapse;margin-top:12px}
+    .schedule-table th{background:rgba(11,61,145,0.08);padding:10px;text-align:left;font-weight:700;color:var(--primary);font-size:13px}
+    .schedule-table td{padding:10px;border-bottom:1px solid #eef4ff;color:var(--muted);font-size:14px}
+    .schedule-table tr:last-child td{border-bottom:none}
+
+    .section-title{
+      font-family:'Montserrat';
+      font-size:24px;
+      color:var(--primary);
+      margin:28px 0 18px;
+      padding-bottom:12px;
+      border-bottom:2px solid rgba(11,61,145,0.1);
+    }
+
+    .download-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      background:var(--primary);
+      color:#fff;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:600;
+      transition:background 0.3s ease, transform 0.2s ease;
+      border:none;
+      cursor:pointer;
+      font-size:14px;
+    }
+
+    .download-btn:hover{
+      background:#082a6b;
+      transform:translateY(-2px);
+      box-shadow:0 4px 12px rgba(11,61,145,0.2);
+    }
+
+    .download-btn.accent{
+      background:var(--accent);
+    }
+
+    .download-btn.accent:hover{
+      background:#156b24;
+    }
+
+    .download-list{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    footer#site-footer{
+      background:linear-gradient(90deg,var(--primary),#1e5fd8);
+      color:#fff;
+      box-shadow:0 -6px 30px rgba(11,61,145,0.08);
+      padding:24px 16px;
+      margin-top:auto;
+    }
+
+    footer#site-footer .inner{
+      max-width:var(--maxw);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    @media (max-width:880px){
+      footer#site-footer .inner{flex-direction:column;text-align:center}
+      .page-header{padding:18px}
+      .page-header h1{font-size:24px}
+      .grid-2{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header id="site-header" role="banner" aria-label="Cabeçalho do CFNP">
+    <div class="inner">
+      <div class="header-center">
+        <div class="main-logo">
+          <img src="Logocolegio-removebg-preview.png" alt="Colégio Policial Militar Feliciano Nunes Pires" onerror="this.style.display='none'">
+        </div>
+        <div class="search-wrap">
+          <div class="search">
+            <input type="search" placeholder="Pesquisar..." aria-label="Pesquisar">
+            <button aria-label="Buscar">🔍</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <nav id="main-nav" class="main-nav" role="navigation" aria-label="Menu principal">
+          <a href="pagina_escola.html">Sobre</a>
+          <a href="pagina_escola.html#cursos">Cursos</a>
+          <a href="pagina_escola.html#noticias">Notícias</a>
+          <a href="contato.html" class="cta">Contato</a>
+        </nav>
+
+        <a href="https://www.funcionaluniformes.com.br/colegio-militar" target="_blank" rel="noopener" class="shop-btn" title="Acesse a loja de uniformes">🛍 Loja</a>
+
+        <div class="ellipsis-menu-container">
+          <button class="ellipsis-btn" aria-label="Menu adicional" title="Materiais extras">⋮</button>
+          <div class="ellipsis-dropdown">
+            <a href="materiais.html">📋 Materiais Extras</a>
+            <a href="hinos_letras.html">🎵 Hinos</a>
+            <a href="condecorações.html">🌟 Condecorações</a>
+            <a href="deveres_aluno.html">📚 Deveres do Aluno</a>
+            <a href="nucleodeapoiopsicossocialepedagogico.pdf" target="_blank" rel="noopener">🧠 NAPP</a>
+            <a href="https://www.pm.sc.gov.br/uploads/00353497940/2021/01/portariaelogio.pdf" target="_blank" rel="noopener">🏆 Portal Elogios</a>
+          </div>
+        </div>
+
+        <button class="menu-btn" id="menuToggle" onclick="window.location.href='pagina_escola.html'">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <main>
+      <div class="page-header">
+        <h1>📋 Materiais Extras</h1>
+        <p>Calendários, horários e documentos importantes para alunos e responsáveis.</p>
+      </div>
+
+      <h2 class="section-title">📥 Download de Documentos</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>📅 Calendários Escolares</h3>
+          <p>Baixe os calendários completos para seu planejamento:</p>
+          <div class="download-list">
+            <a href="CALENDÁRIO 2026 - Comunidade Escolar.pdf" download class="download-btn">📄 Calendário Fundamental e Vespertino 2026</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>⏰ Horários Escolares</h3>
+          <p>Acesse os horários de aulas por turno e série:</p>
+          <div class="download-list">
+            <a href="CRONOGRAMA DE HORÁRIO ESCOLAR EF 2026.docx" download class="download-btn accent">📋 Cronograma do Horário Escolar</a>
+          </div>
+        </div>
+      </div>
+
+      
+      <h2 class="section-title">Informações Úteis</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>📞 Central de Atendimento</h3>
+          <p><strong>Telefone:</strong> (48) 3665-8970</p>
+          <p><strong>Email:</strong> Monitoria.cfnp@cfnp.com.br</p>
+          <p><strong>Endereço:</strong> Av. Me. Benvenuta, 265 - Trindade, Florianópolis - SC, 88036-500</p>
+          <p><strong>Horário de Atendimento:</strong><br>Segunda a Sexta: 07:00 - 18:00</p>
+        </div>
+
+        <div class="card">
+          <h3>📝 Documentos Importantes</h3>
+          <ul style="margin:0;padding-left:20px;color:var(--muted)">
+            <li>Regulamento Escolar</li>
+            <li>Projeto Pedagógico (PPP)</li>
+            <li>Código de Ética Cívico-Militar</li>
+            <li>Manual do Uniforme</li>
+            <li>Tabela de Uniforme por Série</li>
+            <li>Cronograma de Avaliações</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer id="site-footer" role="contentinfo" aria-label="Rodapé">
+    <div class="inner">
+      <div style="display:flex;flex-direction:column">
+        <strong>Colégio Policial Militar Feliciano Nunes Pires — CFNP</strong>
+        <p style="margin:4px 0 0;color:rgba(255,255,255,0.9);font-size:13px">Av. Me. Benvenuta, 265 - Trindade, Florianópolis - SC, 88036-500 — Centro • (48) 3665-8970 • Monitoria.cfnp@cfnp.com.br</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font-size:13px;color:rgba(255,255,255,0.9)">© <span id="ano"></span> JocaFranzen</div>
+        <div style="display:flex;gap:8px">
+          <a href="https://www.facebook.com/colegiomilitarsc/?locale=pt_BR" target="_blank" rel="noopener" title="Facebook" style="background:#fff;color:var(--primary);padding:6px 8px;border-radius:6px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:8px">
+            <img class="social-icon" src="facebok.jpeg" alt="Facebook" onerror="this.style.display='none'">
+          </a>
+          <a href="https://www.instagram.com/pmscflorianopoliscfnp/?hl=en" target="_blank" rel="noopener" title="Instagram" style="background:#fff;color:var(--primary);padding:6px 8px;border-radius:6px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:8px">
+            <img class="social-icon" src="instrama.jpeg" alt="Instagram" onerror="this.style.display='none'">
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

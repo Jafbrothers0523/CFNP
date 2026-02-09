@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Condecorações — CFNP</title>
+  <meta name="description" content="Condecoração de Mérito Intelectual do Colégio Policial Militar Feliciano Nunes Pires." />
+  <link rel="icon" type="image/png" href="Logocolegio-removebg-preview.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#0b3d91;
+      --accent:#1e8a2f;
+      --muted:#6b7280;
+      --bg:#f7f9fc;
+      --card:#ffffff;
+      --header-h:72px;
+      --maxw:1000px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#eef4ff);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-top:var(--header-h);
+      display:flex;
+      flex-direction:column;
+      min-height:100vh;
+    }
+
+    .container{max-width:var(--maxw);margin:0 auto;padding:18px;flex:1}
+
+    /* Header */
+    header#site-header{
+      position:fixed;
+      top:0; left:0; right:0;
+      background:linear-gradient(90deg,var(--primary),#1e5fd8);
+      color:#fff;
+      padding:12px 0;
+      box-shadow:0 6px 30px rgba(11,61,145,0.12);
+      z-index:100;
+      height:var(--header-h);
+      display:flex;
+      align-items:center;
+    }
+
+    header#site-header .inner{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:0 18px;
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .main-logo img{height:48px}
+
+    .back-btn{
+      background:#fff;
+      color:var(--primary);
+      padding:10px 16px;
+      border-radius:6px;
+      border:0;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      transition:background 0.3s ease;
+    }
+
+    .back-btn:hover{
+      background:rgba(255,255,255,0.9);
+    }
+
+    /* Main content */
+    main{padding:24px 0}
+
+    .doc-container{
+      background:var(--card);
+      border-radius:12px;
+      padding:40px;
+      box-shadow:0 6px 18px rgba(11,61,145,0.04);
+      line-height:1.8;
+    }
+
+    .doc-title{
+      text-align:center;
+      color:var(--primary);
+      font-family:'Montserrat';
+      font-size:22px;
+      font-weight:700;
+      margin:0 0 12px;
+      letter-spacing:0.5px;
+    }
+
+    .doc-subtitle{
+      text-align:center;
+      color:var(--primary);
+      font-family:'Montserrat';
+      font-size:18px;
+      font-weight:700;
+      margin:0 0 28px;
+      padding-bottom:20px;
+      border-bottom:2px solid rgba(11,61,145,0.2);
+    }
+
+    .doc-intro{
+      color:var(--primary);
+      font-weight:600;
+      margin:20px 0;
+      padding:12px 0;
+      line-height:1.7;
+    }
+
+    .directive{
+      color:var(--primary);
+      font-weight:600;
+      margin:18px 0 12px;
+      line-height:1.7;
+    }
+
+    .article{
+      margin:16px 0;
+      color:#333;
+      text-align:justify;
+    }
+
+    .article-header{
+      color:var(--primary);
+      font-weight:700;
+      margin:14px 0 8px;
+      font-size:15px;
+    }
+
+    .paragraph{
+      color:var(--primary);
+      font-weight:600;
+      margin:14px 0 8px;
+      font-size:14px;
+    }
+
+    .paragraph-text{
+      color:#333;
+      margin:0 0 12px 20px;
+      text-align:justify;
+      line-height:1.7;
+    }
+
+    .footer-date{
+      text-align:right;
+      color:var(--muted);
+      font-size:13px;
+      margin-top:32px;
+      padding-top:20px;
+      border-top:1px solid #eef4ff;
+    }
+
+    /* Footer */
+    footer#site-footer{
+      background:linear-gradient(90deg,var(--primary),#1e5fd8);
+      color:#fff;
+      box-shadow:0 -6px 30px rgba(11,61,145,0.08);
+      padding:24px 16px;
+      margin-top:auto;
+    }
+
+    footer#site-footer .inner{
+      max-width:var(--maxw);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    @media (max-width:880px){
+      .doc-container{
+        padding:24px;
+      }
+
+      footer#site-footer .inner{
+        flex-direction:column;
+        text-align:center;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header id="site-header" role="banner">
+    <div class="inner">
+      <div class="main-logo">
+        <img src="Logocolegio-removebg-preview.png" alt="CFNP" onerror="this.style.display='none'">
+      </div>
+      <a href="pagina_escola.html" class="back-btn">← Voltar</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <main>
+      <div class="doc-container">
+        <h1 class="doc-title">CONDECORAÇÃO DE MÉRITO INTELECTUAL</h1>
+        <h2 class="doc-subtitle">RESOLUÇÃO N° 01/2014</h2>
+
+        <p class="doc-intro">
+          Altera dispositivos da Resolução 01/2008 que instituiu a Condecoração de Mérito Intelectual e Disciplinar a ser conferida aos alunos do Colégio Policial Militar "Feliciano Nunes Pires" que se destacarem intelectual e disciplinarmente durante o ano letivo.
+        </p>
+
+        <p class="directive">
+          O Diretor do Colégio Policial Militar "Feliciano Nunes Pires", no uso das atribuições que lhe conferem o Regimento Interno, resolve:
+        </p>
+
+        <div class="article">
+          <div class="article-header">Art. 1° -</div>
+          <p>Instituir a Condecoração de Mérito Intelectual, Categoria "Prata", Categoria "Ouro" e Medalha de "Honra ao Mérito".</p>
+        </div>
+
+        <div class="article">
+          <div class="article-header">Art. 2° -</div>
+          <p>Fará jus à Condecoração de Mérito Intelectual, Categoria "Prata", o aluno que obtiver média geral no Trimestre, calculada antes da recuperação, igual ou superior a 8,50 (oito e cinquenta), bem como, não ter nenhuma média em disciplina isolada inferior a 7,00 (Sete) no mesmo Trimestre e, ainda, ter conduta disciplinar exemplar, não ultrapassando 30 pontos em sua ficha de acompanhamento disciplinar, no referido ano.</p>
+          
+          <div class="paragraph">Parágrafo 1° -</div>
+          <p class="paragraph-text">A Condecoração de Mérito Intelectual, Categoria "Prata", será entregue durante o ano letivo, referente ao 1°, 2° Trimestres, em solenidades a serem marcadas pela Direção do Colégio.</p>
+
+          <div class="paragraph">Parágrafo 2° -</div>
+          <p class="paragraph-text">Perderá o direito à Condecoração, o aluno que, por ventura, venha a faltar à solenidade de entrega do mérito sem motivo justificado.</p>
+
+          <div class="paragraph">Parágrafo 3° -</div>
+          <p class="paragraph-text">No 3° Trimestre não será realizado a cerimônia de Condecoração de Mérito Intelectual Categoria "Prata".</p>
+        </div>
+
+        <div class="article">
+          <div class="article-header">Art. 3° -</div>
+          <p>Fará jus à Condecoração de Mérito Intelectual Categoria "Ouro", o aluno que tiver sido condecorado nos três Trimestres, com a Condecoração de Mérito Intelectual categoria "Prata". O uso da condecoração "Ouro" substituirá o uso das condecorações "Prata".</p>
+
+          <div class="paragraph">Parágrafo 1° -</div>
+          <p class="paragraph-text">A Condecoração de Mérito Intelectual Categoria "Ouro" será entregue, na Solenidade de Formatura comemorativa ao aniversário do Colégio.</p>
+
+          <div class="paragraph">Parágrafo 2° -</div>
+          <p class="paragraph-text">Perderá o direito à Condecoração, o aluno que, por ventura, venha a faltar à solenidade de entrega do mérito sem motivo justificado.</p>
+        </div>
+
+        <div class="article">
+          <div class="article-header">Art. 4° -</div>
+          <p>Fará jus à Medalha de "Honra ao Mérito", o aluno formando que tiver recebido no grau em que está concluindo, todas as condecorações de Mérito intelectual categoria "Ouro" e feito todas as séries do respectivo grau no Colégio.</p>
+
+          <div class="paragraph">Parágrafo 1° -</div>
+          <p class="paragraph-text">A Medalha de "Honra ao Mérito" será entregue somente no final do ano letivo, na Solenidade de Formatura da 3ª ou 8ª série.</p>
+
+          <div class="paragraph">Parágrafo 2° -</div>
+          <p class="paragraph-text">Perderá o direito à Condecoração, o aluno que, por ventura, venha a faltar à solenidade de entrega do mérito sem motivo justificado.</p>
+
+          <div class="paragraph">Parágrafo 3° -</div>
+          <p class="paragraph-text">O uso no uniforme da Medalha de "Honra ao Mérito", depois de conferida, se dará enquanto for aluno regularmente matriculado no Colégio.</p>
+        </div>
+
+        <div class="article">
+          <div class="article-header">Art. 5° -</div>
+          <p>As condecorações de que trata esta resolução, serão usadas apenas no uniforme de tergal (camisa), não podendo ser afixadas no agasalho ou japona.</p>
+        </div>
+
+        <div class="article">
+          <div class="article-header">Art. 6° -</div>
+          <p>Revoga-se todas as disposições em contrário.</p>
+        </div>
+
+        <div class="article">
+          <div class="article-header">Art. 7º -</div>
+          <p>Este dispositivo entra em vigor para o ano letivo de 2015.</p>
+        </div>
+
+        <div class="footer-date">
+          Florianópolis, em 01 de Dezembro de 2014.
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer id="site-footer" role="contentinfo">
+    <div class="inner">
+      <div style="display:flex;flex-direction:column">
+        <strong>Colégio Policial Militar Feliciano Nunes Pires — CFNP</strong>
+        <p style="margin:4px 0 0;color:rgba(255,255,255,0.9);font-size:13px">© <span id="ano"></span> CFNP</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
